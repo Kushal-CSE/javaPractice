@@ -1,0 +1,219 @@
+package src.Basics;
+
+// Default - is available to any other class in the same package
+// Private - Methods, variables, and constructors that are declared private can only be accessed within the declared class itself.
+// public - The class, method, constructor, or variable is accessible from any other class.
+// Protected - The method or variable can be accessed within the same package and also by subclasses in other packages.
+// Static - The static keyword in Java is used for memory management primarily. It can be applied to variables, methods, blocks, and nested classes. A static member
+// belongs to the class rather than to any specific instance, meaning there is only one copy of the static member shared among all instances of the class.
+// Final - The final keyword in Java is used to restrict the user. The final class cannot be inherited, the final method cannot be overridden, and the final variable's value cannot be changed once assigned.
+// Abstract - The abstract keyword is used to declare a class as abstract, which means it cannot be instantiated directly. Abstract classes can contain abstract methods (without implementation) that must be implemented by subclasses.
+// Interface - An interface in Java is a reference type that can contain only constants, method signatures, default methods, static methods, and nested types. The fields in an 
+
+// interface are implicitly public static final and the methods in an interface are by default public.
+
+
+class Employee {
+    String name;
+    int id;
+    double salary;
+    public Employee(String name, int id, double salary) {
+        this.name = name;
+        this.id = id;
+        this.salary = salary;
+    }
+    public void incrementSalary(double increment) {
+        this.salary += increment;
+    }
+    public void displayInfo() {
+        System.out.println("Name: " + name + ", ID: " + id + ", Salary: " + salary);
+    }
+    public static void staticMethodExample() {
+        System.out.println("This is a static method in Employee class.");
+    }
+    @Override
+    protected void finalize() throws Throwable {
+        System.out.println("Employee object is being garbage collected: " + name);
+    }
+}
+
+//------------------------------------class 2----------------------------------------
+
+class MyResource implements AutoCloseable {
+    public MyResource() {
+        System.out.println("Resource opened");
+    }
+
+    @Override
+    public void close() {
+        System.out.println("Resource closed");
+    }
+
+    public void doSomething() {
+        System.out.println("Working with resource");
+    }
+}
+
+//------------------------------------class 3----------------------------------------
+
+class IntWrapper {
+    int value;
+
+    IntWrapper(int value) {
+        this.value = value;
+    }
+}
+
+//------------------------------------class 4----------------------------------------
+class Calculation{
+    int z;
+    public void addition(int x, int y){
+        z = x + y;
+        System.out.println("Addition: " + z);
+    }
+    public void subtraction(int x, int y){
+        z = x - y;
+        System.out.println("Subtraction: " + z);
+    }
+}
+
+class My_Calculation extends Calculation{
+    public void multiplication(int x, int y){
+        z = x * y;
+        System.out.println("Multiplication: " + z);
+    }
+    public void division(int x, int y){
+        z = x / y;
+        System.out.println("Division: " + z);
+    }
+}
+
+
+//------------------------------Super class -- Sub class----------------------------------
+
+class GodFather{
+    GodFather(int num){
+        this.num = num;
+    }
+    int num = 20;
+    public void display(){
+        System.out.println("This is the display method of GodFather class");
+    }
+}
+
+class GodSon extends GodFather{
+    GodSon(int num) {
+        super(num);
+        //TODO Auto-generated constructor stub
+    }
+    int num = 10;
+    public void display(){
+        System.out.println("This is the display method of GodSon class");
+    }
+    public void myMethod(){
+        GodSon son = new GodSon();
+        son.display(); // calls GodSon's display()
+        super.display(); // calls GodFather's display()
+        System.out.println("num in GodSon: " + son.num); // prints 10
+        System.out.println("num in GodFather: " + super.num); // prints 20
+    }
+}
+
+// ------------------------------------abstract class and method example----------------------------------------
+abstract class AbstractCalculation {
+    abstract void performCalculation(int x, int y);
+    abstract void showResult();
+}
+
+public class SimpleCalculation extends AbstractCalculation {
+    private int result;
+
+    @Override
+    void performCalculation(int x, int y) {
+        result = x + y; // Simple addition
+    }
+
+    @Override
+    void showResult() {
+        System.out.println("The result of the calculation is: " + result);
+    }
+}
+
+// -------------------------------------main class----------------------------------------
+public class New_Class_13 {
+
+    {
+        // Instance initializer block
+        System.out.println("Instance initializer block executed");
+    }
+    public static void main(String[] args) {
+        Employee emp1 = new Employee("Alice", 101, 50000);
+        Employee emp2 = new Employee("Bob", 102, 60000);
+        emp1.displayInfo();
+        emp2.displayInfo();
+        emp1.incrementSalary(5000);
+        emp1.displayInfo();
+        System.gc();
+        Employee.staticMethodExample();
+        try (MyResource r = new MyResource()) {
+            r.doSomething();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        IntWrapper x = new IntWrapper(10);
+        IntWrapper y = new IntWrapper(20);
+
+        System.out.println("Before swapping(Outside), x = " + x.value + " y = " + y.value);
+        swapFunction(x, y);
+        System.out.println("After swapping(Outside), x = " + x.value + " y = " + y.value);
+
+        //Class 4 example
+        My_Calculation calc = new My_Calculation();
+        calc.addition(10, 5);
+        calc.subtraction(10, 5);
+        calc.multiplication(10, 5);
+        calc.division(10, 5);
+
+        // Super class - Sub class example
+        GodSon son = new GodSon();
+        son.myMethod();
+        GodFather father = new GodFather();
+        System.out.println(son instanceof GodFather); // true
+
+        // Anonymous Object
+        new Calculation().addition(15, 10);
+
+        // Anonymous Class
+        Calculation anonCalc = new Calculation() {
+            @Override
+            public void addition(int x, int y) {
+                z = x + y + 10; // Adding extra 10 for demonstration
+                System.out.println("Anonymous Addition: " + z);
+            }
+        };
+        anonCalc.addition(5, 5);
+
+        // implementing Interface using Anonymous Class
+        AutoCloseable anonResource = new AutoCloseable() {
+            @Override
+            public void close() {
+                System.out.println("Anonymous Resource closed");
+            }
+            public void doSomething() {
+                System.out.println("Working with Anonymous Resource");
+            }
+        };
+    }
+
+    public static void swapFunction(IntWrapper a, IntWrapper b) {
+        System.out.println("Before swapping(Inside), a = " + a.value + " b = " + b.value);
+
+        int temp = a.value;
+        a.value = b.value;
+        b.value = temp;
+
+        System.out.println("After swapping(Inside), a = " + a.value + " b = " + b.value);
+    }
+
+}
