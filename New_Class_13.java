@@ -139,13 +139,54 @@ public class SimpleCalculation extends AbstractCalculation {
     }
 }
 
+
+// -------------------------------------Singleton Class Example----------------------------------------
+class Singleton {
+    private static Singleton instance;
+
+    private Singleton() {
+        // Private constructor to prevent instantiation
+    }
+
+    public static Singleton getInstance() {
+        if (instance == null) {
+            instance = new Singleton();
+        }
+        return instance;
+    }
+
+    public void showMessage() {
+        System.out.println("Hello from Singleton class!");
+    }
+}
+
 // -------------------------------------main class----------------------------------------
 public class New_Class_13 {
-
     {
         // Instance initializer block
         System.out.println("Instance initializer block executed");
     }
+
+    // Enum example
+    public enum Day {
+        SUNDAY, MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY
+    }
+    // Enum Constructor
+    public enum Level {
+        LOW(1), MEDIUM(2), HIGH(3);
+
+        private int levelCode;
+
+        private Level(int levelCode) {
+            this.levelCode = levelCode;
+        }
+
+        public int getLevelCode() {
+            return levelCode;
+        }
+    }
+
+    
     public static void main(String[] args) {
         Employee emp1 = new Employee("Alice", 101, 50000);
         Employee emp2 = new Employee("Bob", 102, 60000);
@@ -204,6 +245,32 @@ public class New_Class_13 {
                 System.out.println("Working with Anonymous Resource");
             }
         };
+
+        // Using the Singleton class
+        Singleton singleton = Singleton.getInstance();
+        singleton.showMessage();
+
+
+        // Using the Wrapper class to demonstrate pass by reference
+        Integer a = 5;
+        Integer b = 10;
+        System.out.println("Before swapping(Outside), a = " + a + " b = " + b);
+        swapFunction(new IntWrapper(a), new IntWrapper(b));
+        System.out.println("After swapping(Outside), a = " + a + " b = " + b);
+        a = b + 5;
+        System.out.println("After modifying a(Outside), a = " + a + " b = " + b);
+        float f = 5.5f;
+        double d = 10.99;
+        System.out.println("Float value: " + f + ", Double value: " + d);
+        Float fObj = Float.valueOf(f);
+        Double dObj = Double.valueOf(d);
+        System.out.println("Float Object: " + fObj + ", Double Object: " + dObj);
+        Byte bObj = Byte.valueOf((byte)100);
+        System.out.println("Byte Object: " + bObj);
+
+        // Using enum
+        Day today = Day.WEDNESDAY;
+        System.out.println("Today is: " + today);
     }
 
     public static void swapFunction(IntWrapper a, IntWrapper b) {
