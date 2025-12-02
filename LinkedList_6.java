@@ -1,4 +1,4 @@
-package src.Basics;
+package Basics;
 import java.util.LinkedList;
 import java.util.Arrays;
 

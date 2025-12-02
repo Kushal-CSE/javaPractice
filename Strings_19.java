@@ -1,4 +1,4 @@
-package src.Basics;
+package Basics;
 
 public class Strings_19 {
     public static void main (String[]args) {   		 

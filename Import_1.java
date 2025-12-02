@@ -1,8 +1,8 @@
-package src.Basics;
+package Basics;
 import java.util.Random;
 
-import src.TCS.Horse;
-import src.TCS_Qs.Haunt;
+import TCS.Horse;
+import TCS_Qs.Haunt;
 public class Import_1 {
     public static void main(String[] args) {
         Horse h = new Horse();

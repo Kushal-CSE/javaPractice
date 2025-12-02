@@ -1,4 +1,4 @@
-package src.Basics;
+package Basics;
 import java.util.Enumeration;
 import java.util.Hashtable;
 

@@ -1,4 +1,4 @@
-package src.Basics;
+package Basics;
 
 import java.io.IOException;
 import java.io.PrintWriter;

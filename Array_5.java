@@ -1,4 +1,4 @@
-package src.Basics;
+package Basics;
 import java.util.Arrays;
 
 public class Array_5 {

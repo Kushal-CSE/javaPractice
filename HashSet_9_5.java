@@ -1,4 +1,4 @@
-package src.Basics;
+package Basics;
 import java.util.HashSet;
 
 public class HashSet_9_5 {

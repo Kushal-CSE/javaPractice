@@ -1,4 +1,4 @@
-package src.Basics;
+package Basics;
 import java.util.HashMap;
 
 public class HashMap_9 {

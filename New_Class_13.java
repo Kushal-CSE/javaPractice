@@ -1,4 +1,4 @@
-package src.Basics;
+package Basics;
 
 // Default - is available to any other class in the same package
 // Private - Methods, variables, and constructors that are declared private can only be accessed within the declared class itself.
@@ -12,6 +12,8 @@ package src.Basics;
 
 // interface are implicitly public static final and the methods in an interface are by default public.
 
+
+//------------------------------------class 1----------------------------------------
 
 class Employee {
     String name;
@@ -111,7 +113,7 @@ class GodSon extends GodFather{
         System.out.println("This is the display method of GodSon class");
     }
     public void myMethod(){
-        GodSon son = new GodSon();
+        GodSon son = new GodSon(num);
         son.display(); // calls GodSon's display()
         super.display(); // calls GodFather's display()
         System.out.println("num in GodSon: " + son.num); // prints 10
@@ -125,7 +127,7 @@ abstract class AbstractCalculation {
     abstract void showResult();
 }
 
-public class SimpleCalculation extends AbstractCalculation {
+class SimpleCalculation extends AbstractCalculation {
     private int result;
 
     @Override
@@ -217,9 +219,10 @@ public class New_Class_13 {
         calc.division(10, 5);
 
         // Super class - Sub class example
-        GodSon son = new GodSon();
+        GodSon son = new GodSon(0);
         son.myMethod();
-        GodFather father = new GodFather();
+        GodFather father = new GodFather(0);
+        System.out.println(father);
         System.out.println(son instanceof GodFather); // true
 
         // Anonymous Object
@@ -241,11 +244,11 @@ public class New_Class_13 {
             public void close() {
                 System.out.println("Anonymous Resource closed");
             }
-            public void doSomething() {
-                System.out.println("Working with Anonymous Resource");
-            }
+            // public void doSomething() {
+            //     System.out.println("Working with Anonymous Resource");
+            // }
         };
-
+        System.out.println(anonResource);
         // Using the Singleton class
         Singleton singleton = Singleton.getInstance();
         singleton.showMessage();
@@ -271,6 +274,9 @@ public class New_Class_13 {
         // Using enum
         Day today = Day.WEDNESDAY;
         System.out.println("Today is: " + today);
+        Level level = Level.HIGH;
+
+        System.out.println("Level: " + level + ", Level Code: " + level.getLevelCode());
     }
 
     public static void swapFunction(IntWrapper a, IntWrapper b) {
