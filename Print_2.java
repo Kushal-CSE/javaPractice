@@ -6,62 +6,77 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
+/*
+--------------------------------------
+PRINTING & FORMATTING IN JAVA – CHEATSHEET
+--------------------------------------
+✔ System.out.print()      → prints without newline
+✔ System.out.println()    → prints with newline
+✔ System.out.printf()     → formatted output
+✔ System.out.format()     → same as printf
+✔ String.format()         → create formatted strings
+✔ ANSI escape codes       → color output (red, green, etc.)
+✔ PrintWriter / Files     → write output to files
+*/
+
 public class Print_2 {
-    public static final String RED = "\u001B[31m";      // ANSI code for red text
-    public static final String GREEN = "\u001B[32m";    // ANSI code for green text
+
+    // ANSI escape codes for colored output
+    public static final String RED = "\u001B[31m";      // Red text
+    public static final String GREEN = "\u001B[32m";    // Green text
     public static final String RESET = "\u001B[0m";     // Reset color
 
     public static void main(String[] args) throws IOException {
 
-        System.out.print("Hello ");                     // Print without newline
-        System.out.print("World");                      // Continue same line
-        System.out.println("!");                        // Print and move to new line
+        //----------------------- Basic print statements -----------------------
+        System.out.print("Hello ");       // No newline
+        System.out.print("World");        // Same line
+        System.out.println("!");          // Newline
 
-        System.out.printf("Value of pi: %.2f\n", Math.PI);               // Format float to 2 decimals
-        System.out.printf("Integer: %d, String: %s\n", 42, "Java");      // Print integer + string
-        System.out.format("Hex: %x, Octal: %o\n", 255, 255);             // Hex and octal formatting
-        System.out.println("Formatted output complete.");                // Normal println
-
-        System.out.printf("Left aligned: %-10s End\n", "Test");          // Left-align in width 10
-        System.out.printf("Padded number: %05d\n", 7);                   // Pad number with zeros
-        System.out.printf("Percentage: %.2f%%\n", 99.99);                // Print % using %% escape
-
-        System.out.println("All print statements executed.");            // Regular println
-
-        System.out.printf("Scientific: %.2e\n", 12345.6789);             // Scientific notation
-        System.out.printf("Character: %c\n", 'A');                       // Print character
-        System.out.printf("Boolean: %b\n", true);                        // Print boolean
-        System.out.println("Demonstration of various print methods finished."); // Normal println
-
+        //----------------------- Formatted output -----------------------
+        System.out.printf("Value of pi: %.2f\n", Math.PI);              // Float 2 decimals
+        System.out.printf("Integer: %d, String: %s\n", 42, "Java");     // Integer + String
+        System.out.format("Hex: %x, Octal: %o\n", 255, 255);            // Hex & Octal
+        System.out.printf("Left aligned: %-10s End\n", "Test");         // Left-align string
+        System.out.printf("Padded number: %05d\n", 7);                  // Zero-padded integer
+        System.out.printf("Percentage: %.2f%%\n", 99.99);               // Print % using %%
+        System.out.printf("Scientific: %.2e\n", 12345.6789);            // Scientific notation
+        System.out.printf("Character: %c\n", 'A');                      // Character
+        System.out.printf("Boolean: %b\n", true);                       // Boolean
         System.out.printf("Multiple values: %d, %s, %.1f\n", 10, "Test", 3.14); // Mix types
-        System.out.println("End of Print_2 examples.");                  // Normal println
+        System.out.printf("Width specified: %10s End\n", "Align");      // Right-align string
 
-        System.out.printf("Width specified: %10s End\n", "Align");       // Right-align in width 10
+        //----------------------- Creating formatted string -----------------------
+        String s = String.format("Pi approx: %.3f", Math.PI);
+        System.out.println(s);
 
-        String s = String.format("Pi approx: %.3f", Math.PI);            // Create formatted string
-        System.out.println(s);                                           // Print formatted string
+        //----------------------- Custom object printing -----------------------
+        System.out.println(new Student());  // Calls Student.toString()
 
-        System.out.println(new Student());                               // Prints Student.toString()
+        //----------------------- Colored text -----------------------
+        System.out.println(RED + "Error!" + RESET);    // Red text
+        System.out.println(GREEN + "Success!" + RESET); // Green text
 
-        System.out.println(RED + "Error!" + RESET);                      // Print red text
-        System.out.println(GREEN + "Success!" + RESET);                  // Print green text
-
+        //----------------------- Iterating collections -----------------------
         List<Integer> nums = List.of(1, 2, 3);
-        nums.forEach(System.out::println);                               // Print each list item
+        nums.forEach(System.out::println);
 
-        PrintWriter pw = new PrintWriter("output.txt");                  // Create file writer
-        pw.println("Hello File!");                                       // Write to file
-        pw.close();                                                      // Close writer
+        //----------------------- File output -----------------------
+        PrintWriter pw = new PrintWriter("output.txt");  // Write to file
+        pw.println("Hello File!");
+        pw.close();
 
-        Files.writeString(Path.of("log.txt"), "Logging...");             // Write text directly to file
+        Files.writeString(Path.of("log.txt"), "Logging..."); // Another way to write to file
     }
 }
 
+//----------------------- Student class example -----------------------
 class Student {
     String name = "Kushal";
     int age = 21;
 
+    @Override
     public String toString() {
-        return "Student(name=" + name + ", age=" + age + ")";           // Custom object print
+        return "Student(name=" + name + ", age=" + age + ")"; // Custom object printing
     }
 }

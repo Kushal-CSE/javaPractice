@@ -1,5 +1,28 @@
 package Basics;
 
+/*
+--------------------------------------
+JAVA OOP – LEETCODE REVISION CHEATSHEET
+--------------------------------------
+✔ Access Modifiers:
+    - default → same package
+    - private → same class only
+    - protected → same package + subclasses
+    - public → accessible everywhere
+✔ Keywords:
+    - static → class-level member
+    - final → constant / prevent override / inheritance
+    - abstract → class/method cannot be instantiated
+    - interface → only constants + method signatures (implicitly public static final)
+✔ Important Notes:
+    - Garbage collection calls finalize()
+    - AutoCloseable → try-with-resources for resource management
+    - Singleton → only one instance allowed
+    - Enums → type-safe constants
+    - Anonymous class → override behavior quickly
+    - Wrapper classes → immutable objects, used for reference passing
+*/
+
 // Default - is available to any other class in the same package
 // Private - Methods, variables, and constructors that are declared private can only be accessed within the declared class itself.
 // public - The class, method, constructor, or variable is accessible from any other class.
@@ -9,38 +32,40 @@ package Basics;
 // Final - The final keyword in Java is used to restrict the user. The final class cannot be inherited, the final method cannot be overridden, and the final variable's value cannot be changed once assigned.
 // Abstract - The abstract keyword is used to declare a class as abstract, which means it cannot be instantiated directly. Abstract classes can contain abstract methods (without implementation) that must be implemented by subclasses.
 // Interface - An interface in Java is a reference type that can contain only constants, method signatures, default methods, static methods, and nested types. The fields in an 
-
 // interface are implicitly public static final and the methods in an interface are by default public.
 
-
 //------------------------------------class 1----------------------------------------
-
 class Employee {
     String name;
     int id;
     double salary;
+
     public Employee(String name, int id, double salary) {
         this.name = name;
         this.id = id;
         this.salary = salary;
     }
+
     public void incrementSalary(double increment) {
         this.salary += increment;
     }
+
     public void displayInfo() {
         System.out.println("Name: " + name + ", ID: " + id + ", Salary: " + salary);
     }
+
     public static void staticMethodExample() {
         System.out.println("This is a static method in Employee class.");
     }
+
     @Override
     protected void finalize() throws Throwable {
         System.out.println("Employee object is being garbage collected: " + name);
     }
 }
 
-//------------------------------------class 2----------------------------------------
 
+//------------------------------------class 2----------------------------------------
 class MyResource implements AutoCloseable {
     public MyResource() {
         System.out.println("Resource opened");
@@ -56,8 +81,8 @@ class MyResource implements AutoCloseable {
     }
 }
 
-//------------------------------------class 3----------------------------------------
 
+//------------------------------------class 3----------------------------------------
 class IntWrapper {
     int value;
 
@@ -66,25 +91,29 @@ class IntWrapper {
     }
 }
 
+
 //------------------------------------class 4----------------------------------------
-class Calculation{
+class Calculation {
     int z;
-    public void addition(int x, int y){
+
+    public void addition(int x, int y) {
         z = x + y;
         System.out.println("Addition: " + z);
     }
-    public void subtraction(int x, int y){
+
+    public void subtraction(int x, int y) {
         z = x - y;
         System.out.println("Subtraction: " + z);
     }
 }
 
-class My_Calculation extends Calculation{
-    public void multiplication(int x, int y){
+class My_Calculation extends Calculation {
+    public void multiplication(int x, int y) {
         z = x * y;
         System.out.println("Multiplication: " + z);
     }
-    public void division(int x, int y){
+
+    public void division(int x, int y) {
         z = x / y;
         System.out.println("Division: " + z);
     }
@@ -92,36 +121,41 @@ class My_Calculation extends Calculation{
 
 
 //------------------------------Super class -- Sub class----------------------------------
+class GodFather {
+    int num = 20;
 
-class GodFather{
-    GodFather(int num){
+    GodFather(int num) {
         this.num = num;
     }
-    int num = 20;
-    public void display(){
+
+    public void display() {
         System.out.println("This is the display method of GodFather class");
     }
 }
 
-class GodSon extends GodFather{
+class GodSon extends GodFather {
+    int num = 10;
+
     GodSon(int num) {
         super(num);
-        //TODO Auto-generated constructor stub
     }
-    int num = 10;
-    public void display(){
+
+    @Override
+    public void display() {
         System.out.println("This is the display method of GodSon class");
     }
-    public void myMethod(){
+
+    public void myMethod() {
         GodSon son = new GodSon(num);
-        son.display(); // calls GodSon's display()
-        super.display(); // calls GodFather's display()
-        System.out.println("num in GodSon: " + son.num); // prints 10
-        System.out.println("num in GodFather: " + super.num); // prints 20
+        son.display();         // GodSon display
+        super.display();       // GodFather display
+        System.out.println("num in GodSon: " + son.num);       // 10
+        System.out.println("num in GodFather: " + super.num);  // 20
     }
 }
 
-// ------------------------------------abstract class and method example----------------------------------------
+
+//------------------------------------abstract class example----------------------------------------
 abstract class AbstractCalculation {
     abstract void performCalculation(int x, int y);
     abstract void showResult();
@@ -132,7 +166,7 @@ class SimpleCalculation extends AbstractCalculation {
 
     @Override
     void performCalculation(int x, int y) {
-        result = x + y; // Simple addition
+        result = x + y;
     }
 
     @Override
@@ -142,18 +176,14 @@ class SimpleCalculation extends AbstractCalculation {
 }
 
 
-// -------------------------------------Singleton Class Example----------------------------------------
+//------------------------------------Singleton Class Example----------------------------------------
 class Singleton {
     private static Singleton instance;
 
-    private Singleton() {
-        // Private constructor to prevent instantiation
-    }
+    private Singleton() {} // private constructor
 
     public static Singleton getInstance() {
-        if (instance == null) {
-            instance = new Singleton();
-        }
+        if (instance == null) instance = new Singleton();
         return instance;
     }
 
@@ -162,131 +192,110 @@ class Singleton {
     }
 }
 
-// -------------------------------------main class----------------------------------------
-public class New_Class_13 {
-    {
-        // Instance initializer block
-        System.out.println("Instance initializer block executed");
-    }
 
-    // Enum example
-    public enum Day {
-        SUNDAY, MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY
-    }
-    // Enum Constructor
+//------------------------------------main class----------------------------------------
+public class New_Class_13 {
+
+    // Instance initializer block
+    { System.out.println("Instance initializer block executed"); }
+
+    // Enum examples
+    public enum Day { SUNDAY, MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY }
+
     public enum Level {
         LOW(1), MEDIUM(2), HIGH(3);
-
         private int levelCode;
-
-        private Level(int levelCode) {
-            this.levelCode = levelCode;
-        }
-
-        public int getLevelCode() {
-            return levelCode;
-        }
+        private Level(int levelCode) { this.levelCode = levelCode; }
+        public int getLevelCode() { return levelCode; }
     }
 
-    
     public static void main(String[] args) {
+
+        //----------------------- Employee examples -----------------------
         Employee emp1 = new Employee("Alice", 101, 50000);
         Employee emp2 = new Employee("Bob", 102, 60000);
         emp1.displayInfo();
         emp2.displayInfo();
         emp1.incrementSalary(5000);
         emp1.displayInfo();
-        System.gc();
         Employee.staticMethodExample();
-        try (MyResource r = new MyResource()) {
-            r.doSomething();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        System.gc();
 
+        //----------------------- AutoCloseable example -----------------------
+        try (MyResource r = new MyResource()) { r.doSomething(); } 
+        catch (Exception e) { e.printStackTrace(); }
+
+        //----------------------- Wrapper swap example -----------------------
         IntWrapper x = new IntWrapper(10);
         IntWrapper y = new IntWrapper(20);
-
         System.out.println("Before swapping(Outside), x = " + x.value + " y = " + y.value);
         swapFunction(x, y);
         System.out.println("After swapping(Outside), x = " + x.value + " y = " + y.value);
 
-        //Class 4 example
+        //----------------------- Calculation examples -----------------------
         My_Calculation calc = new My_Calculation();
         calc.addition(10, 5);
         calc.subtraction(10, 5);
         calc.multiplication(10, 5);
         calc.division(10, 5);
 
-        // Super class - Sub class example
+        //----------------------- Super/Sub class examples -----------------------
         GodSon son = new GodSon(0);
         son.myMethod();
         GodFather father = new GodFather(0);
         System.out.println(father);
         System.out.println(son instanceof GodFather); // true
 
-        // Anonymous Object
+        //----------------------- Anonymous object/class examples -----------------------
         new Calculation().addition(15, 10);
-
-        // Anonymous Class
         Calculation anonCalc = new Calculation() {
             @Override
             public void addition(int x, int y) {
-                z = x + y + 10; // Adding extra 10 for demonstration
+                z = x + y + 10;
                 System.out.println("Anonymous Addition: " + z);
             }
         };
         anonCalc.addition(5, 5);
 
-        // implementing Interface using Anonymous Class
+        //----------------------- Anonymous interface example -----------------------
         AutoCloseable anonResource = new AutoCloseable() {
             @Override
-            public void close() {
-                System.out.println("Anonymous Resource closed");
-            }
-            // public void doSomething() {
-            //     System.out.println("Working with Anonymous Resource");
-            // }
+            public void close() { System.out.println("Anonymous Resource closed"); }
         };
         System.out.println(anonResource);
-        // Using the Singleton class
+
+        //----------------------- Singleton example -----------------------
         Singleton singleton = Singleton.getInstance();
         singleton.showMessage();
 
-
-        // Using the Wrapper class to demonstrate pass by reference
-        Integer a = 5;
-        Integer b = 10;
+        //----------------------- Wrapper object example -----------------------
+        Integer a = 5, b = 10;
         System.out.println("Before swapping(Outside), a = " + a + " b = " + b);
         swapFunction(new IntWrapper(a), new IntWrapper(b));
         System.out.println("After swapping(Outside), a = " + a + " b = " + b);
         a = b + 5;
         System.out.println("After modifying a(Outside), a = " + a + " b = " + b);
+
+        //----------------------- Primitive & Wrapper conversions -----------------------
         float f = 5.5f;
         double d = 10.99;
         System.out.println("Float value: " + f + ", Double value: " + d);
-        Float fObj = Float.valueOf(f);
-        Double dObj = Double.valueOf(d);
-        System.out.println("Float Object: " + fObj + ", Double Object: " + dObj);
-        Byte bObj = Byte.valueOf((byte)100);
-        System.out.println("Byte Object: " + bObj);
+        System.out.println("Float Object: " + Float.valueOf(f) + ", Double Object: " + Double.valueOf(d));
+        System.out.println("Byte Object: " + Byte.valueOf((byte)100));
 
-        // Using enum
+        //----------------------- Enum usage -----------------------
         Day today = Day.WEDNESDAY;
         System.out.println("Today is: " + today);
         Level level = Level.HIGH;
-
         System.out.println("Level: " + level + ", Level Code: " + level.getLevelCode());
     }
 
+    //----------------------- Swap function (pass by reference using wrapper) -----------------------
     public static void swapFunction(IntWrapper a, IntWrapper b) {
         System.out.println("Before swapping(Inside), a = " + a.value + " b = " + b.value);
-
         int temp = a.value;
         a.value = b.value;
         b.value = temp;
-
         System.out.println("After swapping(Inside), a = " + a.value + " b = " + b.value);
     }
-
 }
